@@ -1,0 +1,62 @@
+page,
+body,
+.taro_page {
+  background-color: #f4f5f7;
+  color: #1b1d22;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue',
+    'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+}
+
+view,
+text {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 24rpx 28rpx 60rpx;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 28rpx;
+  box-shadow: 0 10rpx 30rpx rgba(24, 39, 75, 0.05);
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1b1d22;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  color: #9aa0aa;
+}
+
+.muted {
+  color: #9aa0aa;
+}
+
+.amount-expense {
+  color: #f2553d;
+}
+
+.amount-income {
+  color: #12a05c;
+}
+
+.empty {
+  padding: 80rpx 0;
+  text-align: center;
+  color: #9aa0aa;
+  font-size: 26rpx;
+}
+
+.empty-hint {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #c0c5cc;
+}

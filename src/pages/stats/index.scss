@@ -1,0 +1,258 @@
+.stats-page {
+  padding-bottom: 80rpx;
+}
+
+/* 汇总维度切换 */
+.scope-switch {
+  display: flex;
+  padding: 6rpx;
+  background-color: #e9ecf2;
+  border-radius: 22rpx;
+}
+
+.scope-item {
+  flex: 1;
+  padding: 18rpx 0;
+  text-align: center;
+  font-size: 27rpx;
+  color: #6b7280;
+  border-radius: 18rpx;
+}
+
+.scope-item-active {
+  background-color: #ffffff;
+  color: #2f6bff;
+  font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(24, 39, 75, 0.08);
+}
+
+/* 期间切换 */
+.period-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24rpx;
+  padding: 22rpx 24rpx;
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 10rpx 30rpx rgba(24, 39, 75, 0.05);
+}
+
+.period-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.period-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1b1d22;
+}
+
+.period-count {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9aa0aa;
+}
+
+.period-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60rpx;
+  height: 60rpx;
+  background-color: #f2f4f8;
+  border-radius: 20rpx;
+}
+
+.chevron {
+  width: 16rpx;
+  height: 16rpx;
+  border-top: 3rpx solid #6b7280;
+  border-right: 3rpx solid #6b7280;
+}
+
+.chevron-left {
+  transform: rotate(-135deg);
+  margin-left: 6rpx;
+}
+
+.chevron-right {
+  transform: rotate(45deg);
+  margin-right: 6rpx;
+}
+
+/* 总览 */
+.overview-card {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 32rpx 20rpx;
+}
+
+.overview-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.overview-label {
+  font-size: 24rpx;
+  color: #9aa0aa;
+}
+
+.overview-value {
+  margin-top: 12rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.overview-divider {
+  width: 1rpx;
+  height: 56rpx;
+  background-color: #eef0f4;
+}
+
+/* 分类构成 */
+.breakdown-card {
+  margin-top: 24rpx;
+  padding: 28rpx 30rpx;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+
+.breakdown-empty {
+  padding: 40rpx 0;
+  text-align: center;
+  font-size: 24rpx;
+  color: #b0b5be;
+}
+
+.breakdown-row {
+  margin-top: 26rpx;
+}
+
+.breakdown-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.breakdown-name {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+}
+
+.dot-expense {
+  background-color: #f2553d;
+}
+
+.dot-income {
+  background-color: #12a05c;
+}
+
+.breakdown-text {
+  font-size: 27rpx;
+  color: #1b1d22;
+}
+
+.breakdown-count {
+  margin-left: 12rpx;
+  font-size: 22rpx;
+  color: #9aa0aa;
+}
+
+.breakdown-amount {
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.bar-track {
+  height: 12rpx;
+  margin-top: 14rpx;
+  background-color: #f2f3f6;
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  min-width: 6rpx;
+}
+
+.bar-expense {
+  background: linear-gradient(90deg, #ff8a6e 0%, #f2553d 100%);
+}
+
+.bar-income {
+  background: linear-gradient(90deg, #4fd18b 0%, #12a05c 100%);
+}
+
+.breakdown-percent {
+  display: block;
+  margin-top: 8rpx;
+  text-align: right;
+  font-size: 21rpx;
+  color: #b0b5be;
+}
+
+/* 年度月度明细 */
+.month-card {
+  margin-top: 24rpx;
+  padding: 28rpx 24rpx 16rpx;
+}
+
+.month-row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f3f4f7;
+  font-size: 24rpx;
+  color: #3d4350;
+}
+
+.month-row:last-child {
+  border-bottom: none;
+}
+
+.month-head {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9aa0aa;
+}
+
+.month-row-empty {
+  color: #c6cbd3;
+}
+
+.month-cell {
+  flex: 1;
+  text-align: right;
+}
+
+.month-name {
+  flex: none;
+  width: 90rpx;
+  text-align: left;
+  font-weight: 500;
+}
+
+.month-balance {
+  color: #12a05c;
+}

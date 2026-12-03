@@ -1,0 +1,165 @@
+.category-page {
+  padding-bottom: 80rpx;
+}
+
+.tip-card {
+  padding: 24rpx 28rpx;
+  background-color: #eef3ff;
+  box-shadow: none;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  line-height: 36rpx;
+  color: #4a6aa8;
+}
+
+/* 收支类型切换 */
+.type-switch {
+  display: flex;
+  margin-top: 24rpx;
+  padding: 6rpx;
+  background-color: #e9ecf2;
+  border-radius: 22rpx;
+}
+
+.type-switch-item {
+  flex: 1;
+  padding: 18rpx 0;
+  text-align: center;
+  font-size: 27rpx;
+  color: #6b7280;
+  border-radius: 18rpx;
+}
+
+.type-switch-active {
+  background-color: #ffffff;
+  color: #2f6bff;
+  font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(24, 39, 75, 0.08);
+}
+
+/* 新增类型 */
+.add-card {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 20rpx 24rpx;
+}
+
+.add-input {
+  flex: 1;
+  height: 72rpx;
+  font-size: 27rpx;
+  color: #1b1d22;
+}
+
+.add-placeholder {
+  color: #b0b5be;
+}
+
+.add-button {
+  padding: 16rpx 40rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2f6bff;
+  border-radius: 999rpx;
+}
+
+/* 类型列表 */
+.category-list {
+  margin-top: 24rpx;
+  padding: 0 28rpx;
+}
+
+.category-row {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f2f3f6;
+}
+
+.category-row:last-child {
+  border-bottom: none;
+}
+
+.category-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 24rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.category-icon-expense {
+  color: #f2553d;
+  background-color: #fff0ed;
+}
+
+.category-icon-income {
+  color: #12a05c;
+  background-color: #e9f8f0;
+}
+
+.category-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 22rpx;
+}
+
+.category-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1b1d22;
+}
+
+.category-usage {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #9aa0aa;
+}
+
+.category-delete {
+  padding: 10rpx 20rpx;
+  font-size: 24rpx;
+  color: #b0b5be;
+}
+
+/* 当前账号 */
+.account-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24rpx;
+  padding: 28rpx;
+}
+
+.account-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.account-label {
+  font-size: 22rpx;
+  color: #9aa0aa;
+}
+
+.account-name {
+  margin-top: 8rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1b1d22;
+}
+
+.account-logout {
+  padding: 14rpx 28rpx;
+  font-size: 26rpx;
+  color: #f2553d;
+  background-color: #fff0ed;
+  border-radius: 999rpx;
+}
