@@ -8,6 +8,7 @@ import {
   AddCategory,
   LoadCategories,
   LoadRecords,
+  MoveCategory,
   RemoveCategory
 } from '../../services/ledger'
 import './index.scss'
@@ -70,6 +71,11 @@ export default function CategoryManage()
     setName('')
     setCategories(LoadCategories())
     Taro.showToast({ title: '添加成功', icon: 'none', duration: 800 })
+  }
+
+  const handleMove = (category: Category, direction: -1 | 1) =>
+  {
+    setCategories(MoveCategory(category.id, direction))
   }
 
   const handleDelete = (category: Category) =>
@@ -165,7 +171,7 @@ export default function CategoryManage()
             <Text className='empty-hint'>在上方输入框添加一个吧</Text>
           </View>
         ) : (
-          visibleCategories.map(item => (
+          visibleCategories.map((item, index) => (
             <View className='category-row' key={item.id}>
               <View
                 className={
@@ -182,6 +188,40 @@ export default function CategoryManage()
                 <Text className='category-usage'>
                   {usageMap[item.id] ? `${usageMap[item.id]} 笔记录` : '暂无记录'}
                 </Text>
+              </View>
+              <View className='category-actions'>
+                <View
+                  className={
+                    'category-move ' +
+                    (index === 0 ? 'category-move-disabled' : '')
+                  }
+                  onClick={() =>
+                  {
+                    if (index > 0)
+                    {
+                      handleMove(item, -1)
+                    }
+                  }}
+                >
+                  ↑
+                </View>
+                <View
+                  className={
+                    'category-move ' +
+                    (index === visibleCategories.length - 1
+                      ? 'category-move-disabled'
+                      : '')
+                  }
+                  onClick={() =>
+                  {
+                    if (index < visibleCategories.length - 1)
+                    {
+                      handleMove(item, 1)
+                    }
+                  }}
+                >
+                  ↓
+                </View>
               </View>
               <View
                 className='category-delete'

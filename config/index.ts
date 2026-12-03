@@ -27,6 +27,7 @@ export default defineConfig<'webpack5'>(async (merge, { command, mode }) => {
       patterns: [
         { from: 'pwa/manifest.json', to: 'dist/manifest.json' },
         { from: 'pwa/sw.js', to: 'dist/sw.js' },
+        { from: 'pwa/cover.jpg', to: 'dist/cover.jpg' },
         { from: 'pwa/icons', to: 'dist/icons' },
         { from: 'src/assets/tabbar', to: 'dist/assets/tabbar' }
       ],

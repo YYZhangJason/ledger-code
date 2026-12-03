@@ -153,3 +153,53 @@ export function RemoveCategory(id: string): void
 {
   SaveCategories(LoadCategories().filter(item => item.id !== id))
 }
+
+/**
+ * 调整分类在当前收支类型内的顺序
+ * @param id 分类唯一标识
+ * @param direction 调整方向，-1 上移，1 下移
+ * @returns 调整后的完整分类列表
+ */
+export function MoveCategory(id: string, direction: -1 | 1): Category[]
+{
+  const list = LoadCategories()
+  const index = list.findIndex(item => item.id === id)
+  if (index < 0)
+  {
+    return list
+  }
+  const type = list[index].type
+  let target = -1
+  if (direction < 0)
+  {
+    for (let i = index - 1; i >= 0; i -= 1)
+    {
+      if (list[i].type === type)
+      {
+        target = i
+        break
+      }
+    }
+  }
+  else
+  {
+    for (let i = index + 1; i < list.length; i += 1)
+    {
+      if (list[i].type === type)
+      {
+        target = i
+        break
+      }
+    }
+  }
+  if (target < 0)
+  {
+    return list
+  }
+  const next = [...list]
+  const temp = next[index]
+  next[index] = next[target]
+  next[target] = temp
+  SaveCategories(next)
+  return next
+}

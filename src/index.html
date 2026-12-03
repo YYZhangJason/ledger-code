@@ -15,11 +15,84 @@
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <title>轻记账</title>
+  <style>
+    /* 启动封面：图片按原始 3:4 比例完整展示，四周由同图模糊填充 */
+    #launch-cover {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #10151c;
+      opacity: 1;
+      transition: opacity 0.45s ease;
+    }
+
+    #launch-cover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-image: url('cover.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(26px) brightness(0.55);
+      transform: scale(1.15);
+    }
+
+    #launch-cover img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    #launch-cover.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
   <script><%= htmlWebpackPlugin.options.script %></script>
 </head>
 <body>
   <div id="app"></div>
+  <div id="launch-cover">
+    <img src="cover.jpg" alt="轻记账" />
+  </div>
   <script>
+    (function () {
+      var cover = document.getElementById('launch-cover')
+      if (!cover)
+      {
+        return
+      }
+      var hide = function () {
+        if (cover.classList.contains('is-hidden'))
+        {
+          return
+        }
+        cover.classList.add('is-hidden')
+        setTimeout(function () {
+          if (cover.parentNode)
+          {
+            cover.parentNode.removeChild(cover)
+          }
+        }, 500)
+      }
+      // 页面加载完成后至少展示 900ms，避免一闪而过
+      window.addEventListener('load', function () {
+        setTimeout(hide, 900)
+      })
+      // 兜底：资源加载异常时也要收起封面
+      setTimeout(hide, 4000)
+    })()
     if ('serviceWorker' in navigator)
     {
       window.addEventListener('load', function () {

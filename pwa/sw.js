@@ -5,10 +5,11 @@
  * @date 2026-12-03
  */
 
-const CACHE_NAME = 'ledger-v1'
+const CACHE_NAME = 'ledger-v2'
 const CORE_ASSETS = [
   './',
   './manifest.json',
+  './cover.jpg',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ]
