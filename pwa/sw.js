@@ -1,11 +1,11 @@
 /**
  * @file sw.js
- * @brief 轻记账 PWA Service Worker，提供离线打开与静态资源缓存。
+ * @brief YiKa记账 PWA Service Worker，提供离线打开与静态资源缓存。
  * @author YYZhang
  * @date 2026-12-03
  */
 
-const CACHE_NAME = 'ledger-v2'
+const CACHE_NAME = 'ledger-v3'
 const CORE_ASSETS = [
   './',
   './manifest.json',

@@ -2,7 +2,7 @@
   "name": "ledger-miniapp",
   "version": "1.0.0",
   "private": true,
-  "displayName": "轻记账",
+  "displayName": "YiKa记账",
   "description": "记录日常收支的个人记账工具，支持自定义收支类型、记账时选择类型、按类型筛选，以及月度与年度汇总统计。",
   "templateInfo": {
     "name": "default",

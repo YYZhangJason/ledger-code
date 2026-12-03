@@ -69,7 +69,7 @@ export default function LoginPage()
     <View className='login-page'>
       <View className='login-header'>
         <View className='login-logo'>¥</View>
-        <Text className='login-title'>轻记账</Text>
+        <Text className='login-title'>YiKa记账</Text>
         <Text className='login-subtitle'>记录每一笔收支，掌握自己的钱包</Text>
       </View>
 
