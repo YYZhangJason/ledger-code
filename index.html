@@ -1,4 +1,71 @@
-<!doctype html><html lang="zh-CN"><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"><meta content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" name="viewport"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-touch-fullscreen" content="yes"><meta name="format-detection" content="telephone=no,address=no"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="轻记账"><meta name="theme-color" content="#2f6bff"><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><title>轻记账</title><script>!function(n){function f(){var e=n.document.documentElement,r=e.getBoundingClientRect(),width=r.width,height=r.height,arr=[width,height].filter(function(value){return Boolean(value)}),w=Math.min.apply(Math,arr),x=40*w/750;e.style.fontSize=x>=40?"40px":x<=20?"20px":x+"px"}; n.addEventListener("resize",(function(){f()})),f()}(window);</script><script defer="defer" src="./js/245.2e9422fd.js"></script><script defer="defer" src="./js/app.2e9422fd.js"></script><link href="./css/app.2e9422fdf364a30d80bf.css" rel="stylesheet"></head><body><div id="app"></div><script>if ('serviceWorker' in navigator)
+<!doctype html><html lang="zh-CN"><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"><meta content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" name="viewport"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-touch-fullscreen" content="yes"><meta name="format-detection" content="telephone=no,address=no"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="轻记账"><meta name="theme-color" content="#2f6bff"><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"><title>轻记账</title><style>/* 启动封面：图片按原始 3:4 比例完整展示，四周由同图模糊填充 */
+    #launch-cover {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #10151c;
+      opacity: 1;
+      transition: opacity 0.45s ease;
+    }
+
+    #launch-cover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-image: url('cover.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(26px) brightness(0.55);
+      transform: scale(1.15);
+    }
+
+    #launch-cover img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    #launch-cover.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }</style><script>!function(n){function f(){var e=n.document.documentElement,r=e.getBoundingClientRect(),width=r.width,height=r.height,arr=[width,height].filter(function(value){return Boolean(value)}),w=Math.min.apply(Math,arr),x=40*w/750;e.style.fontSize=x>=40?"40px":x<=20?"20px":x+"px"}; n.addEventListener("resize",(function(){f()})),f()}(window);</script><script defer="defer" src="./js/245.f98fc50f.js"></script><script defer="defer" src="./js/app.f98fc50f.js"></script><link href="./css/app.f98fc50f1d73af3d74ea.css" rel="stylesheet"></head><body><div id="app"></div><div id="launch-cover"><img src="cover.jpg" alt="轻记账"/></div><script>(function () {
+      var cover = document.getElementById('launch-cover')
+      if (!cover)
+      {
+        return
+      }
+      var hide = function () {
+        if (cover.classList.contains('is-hidden'))
+        {
+          return
+        }
+        cover.classList.add('is-hidden')
+        setTimeout(function () {
+          if (cover.parentNode)
+          {
+            cover.parentNode.removeChild(cover)
+          }
+        }, 500)
+      }
+      // 页面加载完成后至少展示 900ms，避免一闪而过
+      window.addEventListener('load', function () {
+        setTimeout(hide, 900)
+      })
+      // 兜底：资源加载异常时也要收起封面
+      setTimeout(hide, 4000)
+    })()
+    if ('serviceWorker' in navigator)
     {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('sw.js').catch(function (error) {
