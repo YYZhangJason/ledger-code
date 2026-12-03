@@ -1,6 +1,6 @@
 {
-  "name": "轻记账",
-  "short_name": "轻记账",
+  "name": "YiKa记账",
+  "short_name": "YiKa记账",
   "description": "记录日常收支的个人记账工具，支持自定义收支类型、按类型筛选、月度与年度汇总。",
   "lang": "zh-CN",
   "start_url": "./",
